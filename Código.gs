@@ -2,6 +2,9 @@
  * SISTEMA DISTRIBUIDORA DE BEBIDAS - V12.0 (PDV PRO)
  ****************************************************/
 
+// ID da Planilha do Google Sheets
+const PLANILHA_ID = '1wKskZaxGZtgQaemaB4DShRDjnEsbNGwlwadf3KrhqwBua5x4gOTq3jvr';
+
 const ABA_ESTOQUE       = 'Estoque';
 const ABA_VENDAS        = 'Vendas';
 const ABA_COMANDAS      = 'Comandas';
@@ -79,7 +82,7 @@ function verificarSenha(senha, papel) {
 }
 
 function getOrCreateSheet(name) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(PLANILHA_ID);
   let sh = ss.getSheetByName(name);
   if (!sh) sh = ss.insertSheet(name);
   return sh;
